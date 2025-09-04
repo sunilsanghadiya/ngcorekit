@@ -1,0 +1,31 @@
+{
+  "PROJECTS": {
+    "NGCOREKIT": {
+      "LABELS": {
+        "HEADERLABEL": "Willkommen bei ngCoreKit"
+      },
+      "BUTTONS": {
+        "LABELS": {
+          "SUCCESSTOAST": "Erfolgsbenachrichtigung",
+          "ERRORTOAST": "Fehlermeldung",
+          "WARNINGTOAST": "Warnmeldung",
+          "INFOTOAST": "Informationsmeldung",
+          "OPENDIALOG": "Dialog öffnen",
+          "ENCRYPTEDROUTECHECK1": "Verschlüsselte Routenprüfung 1",
+          "ENCRYPTEDROUTECHECK2": "Verschlüsselte Route 2",
+          "GETPOSTS": "Beiträge abrufen",
+          "GETPOSTBYID": "Beitrag nach ID abrufen",
+          "LOGIN": "Anmelden",
+          "REGISTER": "Registrieren"
+        }
+      },
+      "CONTROLS": {
+        "LABELS": {
+          "FIRSTNAME": "Johann",
+          "EMAIL": "E-Mail",
+          "PASSWORD": "Passwort"
+        }
+      }
+    }
+  }
+}

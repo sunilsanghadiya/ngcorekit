@@ -1,0 +1,23 @@
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg">
+            <div class="cypressTestForm">
+                <form [formGroup]="cypressTestForm" (ngSubmit)="submit()">
+                    <div class="form-control">
+                        <label for="fieldOne"> Field one</label>
+                        <input data-cy="fieldOne" type="text" name="fieldOne" id="fieldOneId" formControlName="fieldOne">
+                    </div>
+                    <div class="form-control">
+                        <label for="fieldTwo"> Field one</label>
+                        <input data-cy="fieldTwo" type="text" name="fieldTwo" id="fieldTwoId" formControlName="fieldTwo">
+                    </div>
+                    <div class="submitBtn">
+                        <button data-cy="cypressTestForm-btn" (click)="submit()"> Submit form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

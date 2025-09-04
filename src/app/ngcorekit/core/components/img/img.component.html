@@ -1,0 +1,39 @@
+<div class="position-relative d-inline-block overflow-hidden rounded" [style.width.px]="width"
+  [style.height.px]="height">
+
+  <!-- Bootstrap Skeleton Placeholder -->
+  @if(loading()) {
+  <div class="w-100 h-100 placeholder-glow bg-secondary bg-opacity-25 position-absolute top-0 start-0 z-1"></div>
+  }
+
+  <!-- Spinner (Optional) -->
+  @if(loading()) {
+  <div class="spinner-border text-secondary position-absolute top-50 start-50 translate-middle z-2" role="status"
+    style="width: 1.5rem; height: 1.5rem;">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  }
+
+  <!-- Image Element -->
+  <img [ngSrc]="error() ? fallbackSrc : src" [alt]="alt" [width]="width" [height]="height" [class]="className"
+    [attr.loading]="priority ? undefined : 'lazy'" [priority]="priority" [sizes]="sizes"
+    [srcset]="!error() ? getSrcSet() : undefined" (load)="onLoad()" (error)="onError()" [class.invisible]="loading()" />
+</div>
+
+
+
+<!-- example usage 
+
+<app-image
+  src="assets/images/banner.webp"
+  width="1200"
+  height="600"
+  alt="Homepage Banner"
+  [priority]="true"
+  [srcset]="{
+    'assets/images/banner-600.webp': '600w',
+    'assets/images/banner-1200.webp': '1200w'
+  }"
+  sizes="(max-width: 768px) 100vw, 50vw"
+  className="rounded shadow"
+/> -->

@@ -1,0 +1,29 @@
+<!-- dialog.component.html -->
+@if(data.isCloseBackdropClick) {
+<div class="modal-backdrop" (click)="close()"></div>
+}
+<div class="modal-box" @dialogFade [class]="'modal-' + (data.size || 'md')">
+    @if(data.isShowHeader) {
+    <div class="modal-header">
+        <h2>{{ data?.title }}</h2>
+        <button class="btn btn-primary" (click)="close()" data-dismiss="modal">×</button>
+    </div>
+    }
+    <div class="modal-content">
+        @if(data?.content) {
+        <ng-container>{{ data.content }}</ng-container>
+        }
+        <ng-template #dynamicContainer></ng-template> <!-- Anchor for dynamic component -->
+    </div>
+    @if(data.isShowFooter) {
+    <div class="modal-footer">
+        @for(action of data?.actions; track action.label) {
+        @if(action.isShow) {
+        <button (click)="handleAction(action)" class="btn btn-primary" data-dismiss="modal">
+            {{ action.label }}
+        </button>
+        }
+        }
+    </div>
+    }
+</div>

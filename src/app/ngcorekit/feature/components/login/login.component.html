@@ -1,0 +1,57 @@
+<div class="container">
+    <div class="col">
+        <div class="row">
+            <div class="m-md">
+                <form [formGroup]="loginForm" (ngSubmit)="login()">
+                    <div class="m-md">
+                        <div class="form-control">
+                            <label for="email">
+                                {{'PROJECTS.NGCOREKIT.CONTROLS.LABELS.EMAIL' | jsonKeyViewer }}
+                            </label>
+                            <input type="text" id="email" formControlName="email" class="form-control">
+                            @if(loginForm.get('email')?.invalid && (loginForm.get('email')?.touched ||
+                            loginForm.get('email')?.dirty)) {
+                            <div class="error-message">
+                                @if(loginForm.get('email')?.errors?.['required']) {
+                                <small>Email is required.</small>
+                                }
+                                @else if(loginForm.get('email')?.errors?.['InvalidEmailFormate']) {
+                                <small>Invalid email format.</small>
+                                }
+                                @if(loginForm.get('email')?.errors) {
+                                    <small>Invalid email</small>
+                                }
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="m-md">
+                        <div class="form-control">
+                            <label for="password">
+                                {{'PROJECTS.NGCOREKIT.CONTROLS.LABELS.PASSWORD' | jsonKeyViewer }}
+                            </label>
+                            <input type="password" id="password" formControlName="password" class="form-control">
+
+                            @if(loginForm.get('password')?.invalid && (loginForm.get('password')?.touched ||
+                            loginForm.get('password')?.dirty)) {
+
+                            <div class="error-message">
+                                @if(loginForm.get('password')?.errors?.['required']) {
+                                <small>Password is required.</small>
+                                }
+                                @else if(loginForm.get('password')?.errors?.['minlength']) {
+                                <small>Minimum 6 characters required.</small>
+                                }
+                            </div>
+                            }
+                        </div>
+                        <button class="btn btn-primary">
+                            {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.LOGIN' | jsonKeyViewer }}
+                        </button>
+                        <a routerLink="/register">Create new account</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

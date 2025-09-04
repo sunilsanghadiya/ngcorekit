@@ -1,0 +1,16 @@
+<section class="login-form">
+  <h3>Welcome Back </h3>
+
+  <form [formGroup]="userPostsForm" (ngSubmit)="onSave()">
+
+    <div class="form-control">
+      <label for="title">title</label>
+      <input id="title" type="text" formControlName="title" />
+    </div>
+
+    <div class="form-control">
+      <label for="body">Body</label>
+      <input id="body" type="text" formControlName="body" />
+    </div>
+  </form>
+</section>

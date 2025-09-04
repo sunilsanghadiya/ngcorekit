@@ -1,0 +1,114 @@
+<div class="flex">
+    <div class="container-fluid">
+        <div class="title">
+            <h1>{{ 'PROJECTS.NGCOREKIT.LABELS.HEADERLABEL' | jsonKeyViewer }}</h1>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="m-md">
+                    <div class="m-md">
+                        <button (click)="showSuccess()" class="btn btn-primary">
+                            {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.SUCCESSTOAST' | jsonKeyViewer }}
+                        </button>
+                    </div>
+                    <div class="m-md">
+                        <button (click)="showError()" class="btn btn-primary">
+                            {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.ERRORTOAST' | jsonKeyViewer }}
+                        </button>
+                    </div>
+                    <div class="m-md">
+                        <button (click)="showInfo()" class="btn btn-primary">
+                            {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.INFOTOAST' | jsonKeyViewer }}
+                        </button>
+                    </div>
+                    <div class="m-md">
+                        <button (click)="showWarning()" class="btn btn-primary">
+                            {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.WARNINGTOAST' | jsonKeyViewer }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="m-md">
+                    <button (click)="openLogin()" class="btn btn-primary">
+                        {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.OPENDIALOG' | jsonKeyViewer }}
+                    </button>
+                </div>
+            </div>
+            <div class="col">
+                <div class="m-md">
+                    <button (click)="checkEncrypt()" class="btn btn-secondary">
+                        {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.ENCRYPTEDROUTECHECK1' | jsonKeyViewer }}
+                    </button>
+                </div>
+                <div class="m-md">
+                    <button (click)="checkEncrypt2()" class="btn btn-secondary">
+                        {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.ENCRYPTEDROUTECHECK2' | jsonKeyViewer }}
+
+                    </button>
+                </div>
+            </div>
+            <div class="col">
+                <div class="m-md">
+                    <button (click)="getPosts()" class="btn btn-secondary">
+                        {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.GETPOSTS' | jsonKeyViewer }}
+                    </button>
+                    @if(posts) {
+                    @for(post of posts; track post.id) {
+                    <p>{{ post.title }}</p>
+                    }
+                    }
+                </div>
+            </div>
+            <div class="col">
+                <div class="m-md">
+                    <button (click)="GetPostById()" class="btn btn-secondary">
+                        {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.GETPOSTBYID' | jsonKeyViewer }}
+                    </button>
+                    @if(postById) {
+                    @for(post of postById; track post.id) {
+                    <h3> {{ post.title }} </h3>
+                    <p> {{ post.body }} </p>
+                    }
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div class="m-md">
+                    <div class="dropdown">
+                        <select class="btn btn-secondary dropdown-toggle" [value]="currentLang"
+                            (change)="changeLanguage($event)">
+                            <option value="en">English</option>
+                            <option value="de">German</option>
+                            <option value="fr">French</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="m-md">
+                    <button class="btn btn-primary" routerLink="/login">
+                        {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.LOGIN' | jsonKeyViewer }}
+                    </button>
+                    <div class="m-md">
+                        <button class="btn btn-primary" routerLink="/register">
+                            {{'PROJECTS.NGCOREKIT.BUTTONS.LABELS.REGISTER' | jsonKeyViewer }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- <button (click)="GetPhotos()" class="btn btn-secondary">Get Photos</button>
+
+    @if(photos) {
+        @for(photo of photos; track photo.id) {
+            <app-img [src]="photo.url" [width]="600" [height]="300" [fallbackSrc]="'images/images.png'" />
+        }
+    } -->

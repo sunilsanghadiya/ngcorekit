@@ -1,0 +1,31 @@
+{
+    "PROJECTS": {
+        "NGCOREKIT": {
+            "LABELS": {
+                "HEADERLABEL": "Welcome to ngCoreKit"
+            },
+            "BUTTONS": {
+                "LABELS": {
+                    "SUCCESSTOAST": "Success Toast",
+                    "ERRORTOAST": "Error Toast",
+                    "WARNINGTOAST": "Warning Toast",
+                    "INFOTOAST": "Info Toast",
+                    "OPENDIALOG": "Open dialog",
+                    "ENCRYPTEDROUTECHECK1": "Encrypted route check 1",
+                    "ENCRYPTEDROUTECHECK2": "Encrypted route 2",
+                    "GETPOSTS": "Get posts",
+                    "GETPOSTBYID": "Get post by Id",
+                    "LOGIN": "Login",
+                    "REGISTER": "Register"
+                }
+            },
+            "CONTROLS": {
+                "LABELS": {
+                    "FIRSTNAME": "john",
+                    "EMAIL": "Email",
+                    "PASSWORD": "Password"
+                }
+            }
+        }
+    }
+}
